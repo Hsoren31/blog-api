@@ -30,6 +30,11 @@ export default function Header() {
         <nav id="user-nav">
           <ul className="nav" data-visible={hamburgerOpen ? "true" : "false"}>
             <li>
+              <a href="https://blog-ten-tan-16.vercel.app" target="_blank">
+                Blog
+              </a>
+            </li>
+            <li>
               <Link to="/account" onClick={toggleHamburger}>
                 Account
               </Link>
@@ -49,6 +54,11 @@ export default function Header() {
       ) : (
         <nav>
           <ul className="nav">
+            <li>
+              <a href="https://blog-ten-tan-16.vercel.app" target="_blank">
+                Blog
+              </a>
+            </li>
             <li>
               <Link to="/login">Login</Link>
             </li>

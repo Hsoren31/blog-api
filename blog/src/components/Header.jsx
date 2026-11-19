@@ -12,6 +12,11 @@ export default function Header() {
       </a>
       <nav>
         <ul>
+          <li>
+            <a href="https://blog-author-two.vercel.app" target="_blank">
+              Author
+            </a>
+          </li>
           {currentUser && (
             <li>
               <a href={`/${currentUser.username}`}>{currentUser.username}</a>
