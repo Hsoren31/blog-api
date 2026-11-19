@@ -33,7 +33,7 @@ export default function Post() {
             <ul id="post-tags">
               {post.tags.map((tag) => (
                 <li className="tag" key={tag.id}>
-                  {tag.name}
+                  #{tag.name}
                 </li>
               ))}
             </ul>
