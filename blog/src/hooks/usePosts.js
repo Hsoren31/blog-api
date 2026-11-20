@@ -1,7 +1,7 @@
 import { useFetch } from "./useFetch";
 
 export function usePost(postId) {
-  const { data, loading, error } = useFetch(`/posts/${postId}`);
+  const { data, loading, error } = useFetch(`/posts/public/${postId}`);
 
   return {
     post: data?.post ?? {},
