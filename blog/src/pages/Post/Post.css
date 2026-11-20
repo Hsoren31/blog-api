@@ -96,3 +96,14 @@ button.delete:hover {
 .comment-child {
   margin-left: var(--spacing-4);
 }
+
+.comment-signup {
+  background-color: var(--background-200);
+  padding: 1em;
+  border-radius: 8px;
+  text-align: center;
+
+  a {
+    text-decoration: underline;
+  }
+}

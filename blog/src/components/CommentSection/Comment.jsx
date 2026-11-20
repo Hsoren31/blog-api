@@ -48,7 +48,7 @@ export function Comment({
             <div className="comment-message-row">
               <p>{comment.text}</p>
               {comment.pending && <span>Pending...</span>}
-              {currentUser.username === comment.author.username && (
+              {currentUser?.username === comment.author.username && (
                 <button
                   className="comment-action edit"
                   onClick={toggleEditForm}
@@ -58,14 +58,16 @@ export function Comment({
               )}
             </div>
             <div className="comment-actions">
-              <button
-                className="comment-action reply"
-                onClick={() => {
-                  setShowReplyForm((current) => !current);
-                }}
-              >
-                Reply
-              </button>
+              {currentUser && (
+                <button
+                  className="comment-action reply"
+                  onClick={() => {
+                    setShowReplyForm((current) => !current);
+                  }}
+                >
+                  Reply
+                </button>
+              )}
               {hasChildren && (
                 <button
                   className="comment-action view-children"

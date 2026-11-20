@@ -7,9 +7,11 @@ import {
 } from "../../hooks/useComments";
 import { Comment } from "./Comment";
 import { CommentReply } from "./CommentReply";
-import { startTransition, useOptimistic, useState } from "react";
+import { startTransition, useContext, useOptimistic, useState } from "react";
+import { CurrentUserContext } from "../../context/CurrentUserContext";
 
 export function CommentSection() {
+  const { currentUser } = useContext(CurrentUserContext);
   const { id } = useParams();
   const { comments, loading, error, setComments } = useComments(id);
   const { createComment } = useCreateComment();
@@ -116,7 +118,15 @@ export function CommentSection() {
   return (
     <div id="comment-section">
       <h2>Comments</h2>
-      <CommentReply onSubmit={handleAddComment} />
+      {currentUser ? (
+        <CommentReply onSubmit={handleAddComment} />
+      ) : (
+        <div className="comment-signup">
+          <p>
+            <a href="/signup">Create an account</a> to write comments.
+          </p>
+        </div>
+      )}
       {commentError && <p>{error}</p>}
       {optimisticComments.length > 0 ? (
         <ul id="comment-list">
