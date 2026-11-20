@@ -101,6 +101,16 @@ async function readPosts(req, res) {
   }
 }
 
+async function readPublicPost(req, res) {
+  try {
+    const { postId } = req.params;
+    const post = await db.readPublicPost(postId);
+    res.json({ post });
+  } catch (error) {
+    res.status(404).json({ message: "Could not retrieve post. Try Again." });
+  }
+}
+
 async function readAuthor(req, res) {
   try {
     const { authorName } = req.params;
@@ -190,6 +200,7 @@ export {
   updatePost,
   deletePost,
   readPosts,
+  readPublicPost,
   readAuthor,
   readPostComments,
   createComment,

@@ -114,6 +114,29 @@ async function readPosts() {
   return posts;
 }
 
+async function readPublicPost(id) {
+  try {
+    const post = await prisma.post.findFirst({
+      where: {
+        id,
+        published: true,
+      },
+      include: {
+        author: {
+          select: {
+            username: true,
+          },
+        },
+        comments: true,
+        tags: true,
+      },
+    });
+    return post;
+  } catch (error) {
+    throw error;
+  }
+}
+
 async function readAuthor(authorName) {
   const author = await prisma.profile.findFirst({
     where: {
@@ -245,6 +268,7 @@ export {
   updatePost,
   deletePost,
   readPosts,
+  readPublicPost,
   readAuthor,
   readPostComments,
   createComment,
