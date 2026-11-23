@@ -44,6 +44,9 @@
   --clr-warning-bg: #ffce52;
   --clr-success-bg: #008533;
 
+  /*Icons*/
+  --icon: var(--primary-400);
+
   /* Fonts */
   --ff-accent: "Oswald", sans-serif;
   --ff-base: "Quattrocento", serif;
@@ -215,6 +218,9 @@ button:focus-visible {
   --accent-200: #56814b;
   --accent-300: #89b47e;
   --accent-400: #c4d9bf;
+
+  /* Icons */
+  --icon: var(--primary-400);
 }
 
 @media screen and (max-width: 560px) {

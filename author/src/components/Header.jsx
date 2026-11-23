@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
 import { ThemeToggle } from "./ThemeToggle.jsx";
+import { Menu, X } from "lucide-react";
 
 export default function Header() {
   const { user, setUser } = useContext(AuthContext);
@@ -23,10 +24,16 @@ export default function Header() {
         <a href="/">Blog Author</a>
       </h1>
       <button
+        className="nav-toggle"
         onClick={toggleHamburger}
-        id="hamburger"
         aria-expanded={hamburgerOpen ? "true" : "false"}
-      ></button>
+      >
+        {hamburgerOpen ? (
+          <X aria-hidden="true" size={32} />
+        ) : (
+          <Menu aria-hidden="true" size={32} />
+        )}
+      </button>
       {user ? (
         <nav id="user-nav">
           <ul className="nav" data-visible={hamburgerOpen ? "true" : "false"}>
