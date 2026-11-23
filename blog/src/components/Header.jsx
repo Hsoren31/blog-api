@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { CurrentUserContext } from "../context/CurrentUserContext";
+import { ThemeToggle } from "./ThemeToggle";
 
 export default function Header() {
   const { currentUser, logout } = useContext(CurrentUserContext);
@@ -12,6 +13,9 @@ export default function Header() {
       </a>
       <nav>
         <ul>
+          <li>
+            <ThemeToggle />
+          </li>
           <li>
             <a href="https://blog-author-two.vercel.app" target="_blank">
               Author

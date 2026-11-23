@@ -21,6 +21,30 @@ nav > ul {
   list-style: none;
 }
 
+.toggle-theme {
+  background-color: transparent;
+  padding: 0.5em;
+  display: flex;
+  align-items: center;
+  border: none;
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  &:focus-visible {
+    outline: 0;
+  }
+
+  .fa-moon {
+    color: var(--clr-text-400);
+  }
+
+  .fa-sun {
+    color: var(--clr-text-50);
+  }
+}
+
 main {
   flex-grow: 1;
 }
