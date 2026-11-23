@@ -185,7 +185,7 @@ button.delete:hover {
     display: flex;
     align-items: center;
     position: absolute;
-    right: 1rem;
+    right: 0;
     z-index: 9999;
   }
 
