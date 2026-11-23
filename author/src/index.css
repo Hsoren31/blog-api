@@ -89,6 +89,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background-color: var(--background-50);
+  padding: 0 1em;
 }
 
 p,
