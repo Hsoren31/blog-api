@@ -180,43 +180,41 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Text */
-    --clr-text-50: #b4967e;
-    --clr-text-100: #c6b19f;
-    --clr-text-200: #d9cbbf;
-    --clr-text-300: #ece5df;
-    --clr-text-400: #f6f2ef;
+[data-theme="dark"] {
+  /* Text */
+  --clr-text-50: #b4967e;
+  --clr-text-100: #c6b19f;
+  --clr-text-200: #d9cbbf;
+  --clr-text-300: #ece5df;
+  --clr-text-400: #f6f2ef;
 
-    /* Background */
-    --background-50: #100c0a;
-    --background-100: #201813;
-    --background-200: #3f3127;
-    --background-300: #5f493a;
-    --background-400: #7e614e;
+  /* Background */
+  --background-50: #100c0a;
+  --background-100: #201813;
+  --background-200: #3f3127;
+  --background-300: #5f493a;
+  --background-400: #7e614e;
 
-    /* Primary */
-    --primary-50: #201913;
-    --primary-100: #403126;
-    --primary-200: #81624b;
-    --primary-300: #b4957e;
-    --primary-400: #d9cabf;
+  /* Primary */
+  --primary-50: #201913;
+  --primary-100: #403126;
+  --primary-200: #81624b;
+  --primary-300: #b4957e;
+  --primary-400: #d9cabf;
 
-    /* Secondary */
-    --secondary-50: #4e5f3a;
-    --secondary-100: #687e4e;
-    --secondary-200: #9bb181;
-    --secondary-300: #cdd8c0;
-    --secondary-400: #e6ecdf;
+  /* Secondary */
+  --secondary-50: #4e5f3a;
+  --secondary-100: #687e4e;
+  --secondary-200: #9bb181;
+  --secondary-300: #cdd8c0;
+  --secondary-400: #e6ecdf;
 
-    /* Accent */
-    --accent-50: #2b4026;
-    --accent-100: #416039;
-    --accent-200: #56814b;
-    --accent-300: #89b47e;
-    --accent-400: #c4d9bf;
-  }
+  /* Accent */
+  --accent-50: #2b4026;
+  --accent-100: #416039;
+  --accent-200: #56814b;
+  --accent-300: #89b47e;
+  --accent-400: #c4d9bf;
 }
 
 @media screen and (max-width: 560px) {

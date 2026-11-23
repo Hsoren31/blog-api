@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
+import { ThemeToggle } from "./ThemeToggle.jsx";
 
 export default function Header() {
   const { user, setUser } = useContext(AuthContext);
@@ -30,6 +31,9 @@ export default function Header() {
         <nav id="user-nav">
           <ul className="nav" data-visible={hamburgerOpen ? "true" : "false"}>
             <li>
+              <ThemeToggle />
+            </li>
+            <li>
               <a href="https://blog-ten-tan-16.vercel.app" target="_blank">
                 Blog
               </a>
@@ -54,6 +58,9 @@ export default function Header() {
       ) : (
         <nav>
           <ul className="nav">
+            <li>
+              <ThemeToggle />
+            </li>
             <li>
               <a href="https://blog-ten-tan-16.vercel.app" target="_blank">
                 Blog
