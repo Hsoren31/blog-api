@@ -184,6 +184,12 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+.tag {
+  &::before {
+    content: "#";
+  }
+}
+
 [data-theme="dark"] {
   /* Text */
   --clr-text-50: #b4967e;
