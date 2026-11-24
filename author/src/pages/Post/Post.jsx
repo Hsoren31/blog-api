@@ -2,6 +2,7 @@ import { usePost } from "../../hooks/usePost";
 import { Link, useParams } from "react-router";
 import { formatLongDate } from "../../utils/formatTime";
 import "./Post.css";
+import parse from "html-react-parser";
 
 export default function Post() {
   const { postId } = useParams();
@@ -25,7 +26,7 @@ export default function Post() {
 
       <h1>{post.title}</h1>
       <p>{post.description}</p>
-      <p>{post.body}</p>
+      {parse(post.body)}
       <p className="tag-list">
         {post.tags.map((tag) => (
           <span className="tag" key={tag.id}>

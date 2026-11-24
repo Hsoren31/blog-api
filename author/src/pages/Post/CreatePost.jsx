@@ -1,17 +1,18 @@
 import { useCreatePost } from "../../hooks/usePost";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router";
 import { TagField } from "../../components/TagField/TagField";
 import { useTagInput } from "../../components/TagField/useTagInput";
+import TextEditor from "../../components/TextEditor.jsx";
 
 export default function CreatePost() {
   const navigate = useNavigate();
+  const editorRef = useRef(null);
   const { loading, error, createPost } = useCreatePost();
   const { tags, handleAddTag, handleRemoveTag } = useTagInput();
   const [postData, setPostData] = useState({
     title: "",
     description: "",
-    body: "",
     published: false,
   });
 
@@ -36,11 +37,12 @@ export default function CreatePost() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    const content = editorRef.current.getContent();
     if (postData.title.trim() === "") {
-      await createPost({ ...postData, title: "Untitled", tags });
+      await createPost({ ...postData, title: "Untitled", body: content, tags });
       navigate("/");
     }
-    await createPost({ ...postData, tags });
+    await createPost({ ...postData, body: content, tags });
     navigate("/");
   };
 
@@ -82,15 +84,7 @@ export default function CreatePost() {
               : `${postData.description.length} out of 150 characters`}
           </span>
         </div>
-        <div>
-          <label htmlFor="body">Body: </label>
-          <textarea
-            name="body"
-            id="body"
-            value={postData.body}
-            onInput={onChange}
-          ></textarea>
-        </div>
+        <TextEditor editorRef={editorRef} initialValue="Start typing here..." />
         <TagField
           tags={tags}
           handleAddTag={handleAddTag}

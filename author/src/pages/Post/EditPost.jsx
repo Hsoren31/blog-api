@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { TagField } from "../../components/TagField/TagField";
 import { useTagInput } from "../../components/TagField/useTagInput";
 import { useDeletePost, useEditPost, usePost } from "../../hooks/usePost";
+import TextEditor from "../../components/TextEditor";
 
 export default function EditPost() {
   const { postId } = useParams();
@@ -33,6 +34,7 @@ function EditForm({ initialData }) {
   const [postData, setPostData] = useState(initialData);
   const { tags, handleAddTag, handleRemoveTag } = useTagInput(initialData.tags);
   const navigate = useNavigate();
+  const editorRef = useRef(null);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -51,7 +53,8 @@ function EditForm({ initialData }) {
 
   async function submitEdit(e) {
     e.preventDefault();
-    await editPost(postData.id, { ...postData, tags });
+    const content = editorRef.current.getContent();
+    await editPost(postData.id, { ...postData, body: content, tags });
     navigate(`/${postData.id}`);
   }
 
@@ -95,15 +98,7 @@ function EditForm({ initialData }) {
             : `${postData.description.length} out of 150 characters`}
         </span>
       </div>
-      <div>
-        <label htmlFor="body">Body: </label>
-        <textarea
-          name="body"
-          id="body"
-          value={postData.body}
-          onChange={handleChange}
-        ></textarea>
-      </div>
+      <TextEditor initialValue={initialData.body} editorRef={editorRef} />
       <TagField
         tags={tags}
         handleAddTag={handleAddTag}
