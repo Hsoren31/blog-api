@@ -1,49 +1,72 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { CurrentUserContext } from "../context/CurrentUserContext";
 import { ThemeToggle } from "./ThemeToggle";
+import { Menu, X } from "lucide-react";
 
 export default function Header() {
   const { currentUser, logout } = useContext(CurrentUserContext);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function toggleMenu() {
+    setMenuOpen(!menuOpen);
+  }
 
   return (
     <header>
       <a href="/">
         <h1>Blog</h1>
       </a>
-      <nav>
-        <ul>
-          <li>
-            <ThemeToggle />
-          </li>
-          <li>
-            <a href="https://blog-author-two.vercel.app" target="_blank">
-              Author
-            </a>
-          </li>
-          {currentUser && (
+      <button
+        className="nav-toggle"
+        onClick={toggleMenu}
+        aria-expanded={menuOpen ? "true" : "false"}
+      >
+        {menuOpen ? (
+          <X aria-hidden="true" size={32} />
+        ) : (
+          <Menu aria-hidden="true" size={32} />
+        )}
+      </button>
+      {currentUser ? (
+        <nav>
+          <ul className="nav" data-visible={menuOpen ? "true" : "false"}>
+            <li>
+              <ThemeToggle />
+            </li>
+            <li>
+              <a href="https://blog-author-two.vercel.app" target="_blank">
+                Author
+              </a>
+            </li>
             <li>
               <a href={`/${currentUser.username}`}>{currentUser.username}</a>
             </li>
-          )}
-          {currentUser ? (
             <li>
               <a href="/login" onClick={logout}>
                 Logout
               </a>
             </li>
-          ) : (
-            <>
-              <li>
-                <a href="/login">Login</a>
-              </li>
-              <li>
-                <a href="/signup">Signup</a>
-              </li>
-            </>
-          )}
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      ) : (
+        <nav>
+          <ul className="nav" data-visible={menuOpen ? "true" : "false"}>
+            <li>
+              <ThemeToggle />
+            </li>
+            <li>
+              <a href="https://blog-author-two.vercel.app">Author</a>
+            </li>
+            <li>
+              <a href="/login">Login</a>
+            </li>
+            <li>
+              <a href="/signup">Signup</a>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
