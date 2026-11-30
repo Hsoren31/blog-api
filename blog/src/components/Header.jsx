@@ -15,7 +15,7 @@ export default function Header() {
   return (
     <header>
       <a href="/">
-        <h1>Blog</h1>
+        <h1>Save Room</h1>
       </a>
       <button
         className="nav-toggle"
@@ -36,7 +36,7 @@ export default function Header() {
             </li>
             <li>
               <a href="https://blog-author-two.vercel.app" target="_blank">
-                Author
+                Save Room Studio
               </a>
             </li>
             <li>
@@ -56,7 +56,7 @@ export default function Header() {
               <ThemeToggle />
             </li>
             <li>
-              <a href="https://blog-author-two.vercel.app">Author</a>
+              <a href="https://blog-author-two.vercel.app">Save Room Studio</a>
             </li>
             <li>
               <a href="/login">Login</a>
