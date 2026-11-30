@@ -15,6 +15,11 @@ export async function apiRequest(path, options = {}) {
     },
   });
 
+  if (res.status === 401 && token) {
+    localStorage.removeItem("token");
+    window.location.assign("/login");
+  }
+
   if (!res.ok) {
     let body = null;
     try {
