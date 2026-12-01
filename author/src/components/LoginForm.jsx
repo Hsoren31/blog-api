@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
 import { useLogin } from "../hooks/useAuth";
+import { useNavigate } from "react-router";
 
 export default function Login() {
   const navigate = useNavigate();
   const { loading, error, fieldErrors, login } = useLogin();
-
   const [userCredentials, setUserCredentials] = useState({
     username: "",
     password: "",
@@ -19,7 +18,7 @@ export default function Login() {
     }));
   };
 
-  async function loginUser(e) {
+  async function submitLogin(e) {
     e.preventDefault();
     await login(userCredentials);
     navigate("/");
@@ -27,10 +26,9 @@ export default function Login() {
 
   return (
     <>
-      {loading && <p>Loading...</p>}
-      <form onSubmit={loginUser} className="auth-form">
-        <legend>Login</legend>
-        {error && <p className="error">{error}</p>}
+      <form id="login" onSubmit={submitLogin}>
+        <legend>Welcome Back</legend>
+        {error && <p className="field-error">{error}</p>}
         {Array.isArray(fieldErrors) && (
           <ul>
             {fieldErrors.map((err) => (
@@ -38,7 +36,7 @@ export default function Login() {
             ))}
           </ul>
         )}
-        <div>
+        <div className="form-row">
           <label htmlFor="username">Username: </label>
           <input
             type="text"
@@ -46,22 +44,23 @@ export default function Login() {
             id="username"
             value={userCredentials.username}
             onChange={handleChange}
+            required
           />
         </div>
-        <div>
-          <label htmlFor="password">Password: </label>
+        <div className="form-row">
+          <label htmlFor="password">Password:</label>
           <input
             type="password"
             name="password"
             id="password"
             value={userCredentials.password}
             onChange={handleChange}
+            required
           />
         </div>
-        <button type="submit">Login</button>
-        <p>
-          Don't have an account? <Link to="/signup">Sign Up</Link>
-        </p>
+        <button disabled={loading} type="submit">
+          {loading ? "Loading" : "Log in"}
+        </button>
       </form>
     </>
   );
