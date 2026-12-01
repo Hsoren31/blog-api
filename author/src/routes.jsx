@@ -7,10 +7,9 @@ import Post from "./pages/Post/Post.jsx";
 import CreatePost from "./pages/Post/CreatePost.jsx";
 import Account from "./pages/Account.jsx";
 import EditAccount from "./pages/EditAccount.jsx";
-import Login from "./pages/Login.jsx";
-import Signup from "./pages/Signup.jsx";
 import NotFoundPage from "./pages/NotFound.jsx";
 import LandingPage from "./pages/LandingPage/LandingPage.jsx";
+import Auth from "./pages/Auth/Auth.jsx";
 
 export const router = createBrowserRouter([
   {
@@ -63,12 +62,8 @@ export const router = createBrowserRouter([
         element: <LandingPage />,
       },
       {
-        path: "login",
-        element: <Login />,
-      },
-      {
-        path: "signup",
-        element: <Signup />,
+        path: "enter",
+        element: <Auth />,
       },
     ],
   },
