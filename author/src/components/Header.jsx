@@ -56,7 +56,7 @@ export default function Header() {
               </Link>
             </li>
             <li>
-              <a href="/login" onClick={logout}>
+              <a href="/enter" onClick={logout}>
                 Logout
               </a>
             </li>
@@ -74,10 +74,10 @@ export default function Header() {
               </a>
             </li>
             <li>
-              <Link to="/login">Login</Link>
+              <Link to="/enter">Login</Link>
             </li>
             <li>
-              <Link to="/signup">Signup</Link>
+              <Link to="/enter">Signup</Link>
             </li>
           </ul>
         </nav>
