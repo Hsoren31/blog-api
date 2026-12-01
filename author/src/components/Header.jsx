@@ -64,7 +64,7 @@ export default function Header() {
         </nav>
       ) : (
         <nav>
-          <ul className="nav">
+          <ul className="nav" data-visible={hamburgerOpen ? "true" : "false"}>
             <li>
               <ThemeToggle />
             </li>
