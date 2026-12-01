@@ -1,0 +1,55 @@
+#auth-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr));
+}
+
+#welcome {
+  padding: 10em 3em;
+  display: grid;
+  gap: 1rem;
+
+  > h1 {
+    color: var(--accent-300);
+  }
+}
+
+#login,
+#signup {
+  background-color: transparent;
+  border: none;
+}
+
+#auth-forms {
+  background-color: var(--background-100);
+  border: 1px solid var(--primary-50);
+  border-radius: 8px;
+  padding: 1em;
+}
+
+.form-switch {
+  background-color: var(--background-200);
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  padding: 0.2em;
+  max-width: fit-content;
+  margin: 0 auto;
+
+  > button {
+    background-color: transparent;
+    color: var(--clr-text-400);
+    padding: 0.3em 2em;
+
+    &:hover {
+      background-color: transparent;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &.active {
+      background-color: var(--background-50);
+    }
+  }
+}
