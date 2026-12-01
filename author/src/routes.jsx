@@ -10,6 +10,7 @@ import EditAccount from "./pages/EditAccount.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import NotFoundPage from "./pages/NotFound.jsx";
+import LandingPage from "./pages/LandingPage/LandingPage.jsx";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +57,10 @@ export const router = createBrowserRouter([
             ],
           },
         ],
+      },
+      {
+        path: "welcome",
+        element: <LandingPage />,
       },
       {
         path: "login",
