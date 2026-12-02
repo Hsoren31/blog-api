@@ -1,3 +1,53 @@
+#auth-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr));
+}
+
+#welcome {
+  padding: 10em 2em;
+  display: grid;
+  gap: 1rem;
+}
+
+#auth {
+  background-color: var(--background-100);
+  padding: 1em;
+  border-radius: 8px;
+
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+}
+
+.form-switch {
+  background-color: var(--background-200);
+  max-width: fit-content;
+  padding: 0.2em;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  margin: 0 auto;
+
+  > button {
+    background-color: transparent;
+    color: var(--clr-text-400);
+    padding: 0.5em 2em;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  > button.active {
+    background-color: var(--background-50);
+  }
+}
+
+.auth-form {
+  max-width: 30ch;
+  margin: 0 auto;
+}
+
 #signup input:not(:placeholder-shown):valid {
   outline: 2px solid var(--clr-success-bg);
 }
@@ -8,19 +58,4 @@
 
 #signup input:focus-within:invalid {
   outline: 2px solid var(--clr-warning-bg);
-}
-
-div#signup-container,
-div#login-container {
-  max-width: 30ch;
-  margin: var(--spacing-2) auto;
-  background-color: var(--background-200);
-  padding: var(--spacing-3);
-  border-radius: 8px;
-  display: grid;
-  gap: var(--spacing-1);
-}
-
-legend {
-  text-align: center;
 }
