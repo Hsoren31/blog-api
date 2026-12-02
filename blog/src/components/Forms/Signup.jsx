@@ -31,15 +31,13 @@ export default function Signup({ toggleForm }) {
   return (
     <form id="signup" className="auth-form" onSubmit={handleSubmit}>
       {error && <p>{error}</p>}
-      {Array.isArray(fieldErrors) && (
-        <ul>
-          {fieldErrors.map((err) => (
-            <li className="field-error">{err.msg}</li>
-          ))}
-        </ul>
-      )}
       <legend>Sign Up</legend>
       <div className="form-row">
+        {fieldErrors && fieldErrors.some((err) => err.path === "name") && (
+          <span className="field-error">
+            {fieldErrors.find((err) => err.path === "name").msg}
+          </span>
+        )}
         <label htmlFor="name">Name (optional) </label>
         <input
           type="text"
@@ -50,6 +48,11 @@ export default function Signup({ toggleForm }) {
         />
       </div>
       <div className="form-row">
+        {fieldErrors && fieldErrors.some((err) => err.path === "username") && (
+          <span className="field-error">
+            {fieldErrors.find((err) => err.path === "username").msg}
+          </span>
+        )}
         <label htmlFor="username">
           <span>*</span>Username: (8 - 15 characters)
         </label>
@@ -65,6 +68,11 @@ export default function Signup({ toggleForm }) {
         />
       </div>
       <div className="form-row">
+        {fieldErrors && fieldErrors.some((err) => err.path === "password") && (
+          <span className="field-error">
+            {fieldErrors.find((err) => err.path === "password").msg}
+          </span>
+        )}
         <label htmlFor="password">
           <span>*</span>Password:
         </label>
@@ -89,6 +97,12 @@ export default function Signup({ toggleForm }) {
         )}
       </div>
       <div className="form-row">
+        {fieldErrors &&
+          fieldErrors.some((err) => err.path === "confirmPassword") && (
+            <span className="field-error">
+              {fieldErrors.find((err) => err.path === "confirmPassword").msg}
+            </span>
+          )}
         <label htmlFor="confirmPassword">
           <span>*</span>Confirm Password:{" "}
         </label>
