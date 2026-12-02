@@ -82,8 +82,8 @@ header {
     background-color: transparent;
   }
 
-  &:focus-visible {
-    outline: 0;
+  &:focus {
+    outline: none;
   }
 
   .fa-moon {
