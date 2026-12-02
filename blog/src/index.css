@@ -192,6 +192,14 @@ button {
   font: inherit;
 }
 
+input,
+select,
+textarea {
+  background-color: var(--background-50);
+  color: var(--clr-text-400);
+  border: 1px solid var(--background-400);
+}
+
 form {
   display: grid;
   gap: 1rem;
