@@ -2,10 +2,9 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
 import Author from "./pages/Author";
 import Home from "./pages/Home/Home";
-import Login from "./pages/Auth/Login";
 import NotFoundPage from "./pages/NotFoundPage";
 import Post from "./pages/Post/Post.jsx";
-import Signup from "./pages/Auth/Signup";
+import Auth from "./pages/Auth/Auth.jsx";
 
 const router = createBrowserRouter([
   {
@@ -27,12 +26,8 @@ const router = createBrowserRouter([
         element: <Author />,
       },
       {
-        path: "login",
-        element: <Login />,
-      },
-      {
-        path: "signup",
-        element: <Signup />,
+        path: "enter",
+        element: <Auth />,
       },
     ],
   },
