@@ -2,6 +2,7 @@ import { usePost } from "../../hooks/usePosts.js";
 import { useParams, Link } from "react-router-dom";
 import { formatLongDate } from "../../utilities/formatDate.js";
 import { CommentSection } from "../../components/CommentSection/CommentSection.jsx";
+import SafeHtml from "../../components/SafeHtml";
 import "./Post.css";
 
 export default function Post() {
@@ -28,7 +29,7 @@ export default function Post() {
               {formatLongDate(post.updatedAt ? post.updatedAt : post.createdAt)}
             </p>
           </div>
-          <p>{post.body}</p>
+          <SafeHtml className="post-body" html={post.body} />
           {post.tags !== 0 && (
             <ul id="post-tags">
               {post.tags.map((tag) => (
