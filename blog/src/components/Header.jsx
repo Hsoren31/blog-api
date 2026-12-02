@@ -43,7 +43,7 @@ export default function Header() {
               <a href={`/${currentUser.username}`}>{currentUser.username}</a>
             </li>
             <li>
-              <a href="/login" onClick={logout}>
+              <a href="/enter" onClick={logout}>
                 Logout
               </a>
             </li>
@@ -59,10 +59,10 @@ export default function Header() {
               <a href="https://blog-author-two.vercel.app">Save Room Studio</a>
             </li>
             <li>
-              <a href="/login">Login</a>
+              <a href="/enter">Login</a>
             </li>
             <li>
-              <a href="/signup">Signup</a>
+              <a href="/enter">Signup</a>
             </li>
           </ul>
         </nav>
