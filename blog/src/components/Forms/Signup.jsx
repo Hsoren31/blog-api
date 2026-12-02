@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSignup } from "../../hooks/useAuth";
+import { TriangleExclamationPoint } from "lucide-react";
 
 export default function Signup({ toggleForm }) {
   const { signup, loading, error, fieldErrors } = useSignup();
@@ -35,6 +36,7 @@ export default function Signup({ toggleForm }) {
       <div className="form-row">
         {fieldErrors && fieldErrors.some((err) => err.path === "name") && (
           <span className="field-error">
+            <TriangleExclamationPoint size={16} />
             {fieldErrors.find((err) => err.path === "name").msg}
           </span>
         )}
@@ -50,6 +52,7 @@ export default function Signup({ toggleForm }) {
       <div className="form-row">
         {fieldErrors && fieldErrors.some((err) => err.path === "username") && (
           <span className="field-error">
+            <TriangleExclamationPoint size={16} />
             {fieldErrors.find((err) => err.path === "username").msg}
           </span>
         )}
@@ -70,6 +73,7 @@ export default function Signup({ toggleForm }) {
       <div className="form-row">
         {fieldErrors && fieldErrors.some((err) => err.path === "password") && (
           <span className="field-error">
+            <TriangleExclamationPoint size={16} />
             {fieldErrors.find((err) => err.path === "password").msg}
           </span>
         )}
@@ -100,6 +104,7 @@ export default function Signup({ toggleForm }) {
         {fieldErrors &&
           fieldErrors.some((err) => err.path === "confirmPassword") && (
             <span className="field-error">
+              <TriangleExclamationPoint size={16} />
               {fieldErrors.find((err) => err.path === "confirmPassword").msg}
             </span>
           )}
