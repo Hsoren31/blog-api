@@ -56,11 +56,13 @@ async function updatePost(req, res) {
         .json({ error: "You are not authorized to change this post." });
     }
 
+    const cleanBody = sanitizeRichText(body);
+
     const post = await db.updatePost(
       postId,
       title,
       description,
-      body,
+      cleanBody,
       published,
       tags
     );
