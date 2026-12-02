@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Login from "../../components/Forms/Login";
 import Signup from "../../components/Forms/Signup";
+import "./Auth.css";
 
 export default function Auth() {
   const [activeForm, setActiveForm] = useState("login");
