@@ -1,5 +1,5 @@
 import * as db from "../db/postQueries.js";
-const { sanitizeRichText } = require("../utils/sanitize.js");
+import { sanitizeRichText } from "../utils/sanitize.js";
 
 //CRUD Post
 async function readPost(req, res) {

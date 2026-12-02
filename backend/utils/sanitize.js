@@ -1,4 +1,4 @@
-const sanitizeHtml = require("sanitize-html");
+import sanitizeHtml from "sanitize-html";
 
 const richTextOptions = {
   allowedTags: [
@@ -40,4 +40,4 @@ function sanitizeRichText(html) {
   return sanitizeHtml(String(html ?? ""), richTextOptions);
 }
 
-module.exports = { sanitizeRichText };
+export { sanitizeRichText };
