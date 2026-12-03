@@ -10,31 +10,9 @@ export default function TextEditor({ initialValue = "", editorRef }) {
       init={{
         height: 300,
         menubar: false,
-        plugins: [
-          "advlist",
-          "autolink",
-          "lists",
-          "link",
-          "image",
-          "charmap",
-          "preview",
-          "anchor",
-          "searchreplace",
-          "visualblocks",
-          "code",
-          "fullscreen",
-          "insertdatetime",
-          "media",
-          "table",
-          "code",
-          "help",
-          "wordcount",
-        ],
+        plugins: "lists link image codesample code autolink",
         toolbar:
-          "undo redo | blocks |" +
-          "bold italic forecolor | alignleft aligncenter " +
-          "alignright alignjustify | bullist numlist outdent indent | " +
-          "removeformat | help",
+          "undo redo | blocks | bold italic underline strikethrough | blockquote codesample | bullist numlist | link image | removeformat | code",
       }}
     />
   );
