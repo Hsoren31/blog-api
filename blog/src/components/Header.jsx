@@ -59,10 +59,10 @@ export default function Header() {
               <a href="https://blog-author-two.vercel.app">Save Room Studio</a>
             </li>
             <li>
-              <a href="/enter">Login</a>
+              <Link to="/enter?activeForm=login">Log in</Link>
             </li>
             <li>
-              <a href="/enter">Signup</a>
+              <Link to="/enter?activeForm=signup">Sign up</Link>
             </li>
           </ul>
         </nav>

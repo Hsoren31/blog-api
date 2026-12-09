@@ -123,7 +123,8 @@ export function CommentSection() {
       ) : (
         <div className="comment-signup">
           <p>
-            <a href="/enter">Create an account</a> to write comments.
+            <a href="/enter?activeForm=signup">Create an account</a> to write
+            comments.
           </p>
         </div>
       )}
