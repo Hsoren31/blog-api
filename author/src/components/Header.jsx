@@ -74,10 +74,10 @@ export default function Header() {
               </a>
             </li>
             <li>
-              <Link to="/enter">Login</Link>
+              <Link to="/enter?activeForm=login">Login</Link>
             </li>
             <li>
-              <Link to="/enter">Signup</Link>
+              <Link to="/enter?activeForm=signup">Signup</Link>
             </li>
           </ul>
         </nav>

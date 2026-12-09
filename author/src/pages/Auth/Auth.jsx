@@ -1,18 +1,13 @@
-import { useState } from "react";
 import Login from "../../components/LoginForm";
 import Signup from "../../components/SignupForm";
 import "./Auth.css";
+import { useSearchParams } from "react-router";
 
 export default function Auth() {
-  const [activeForm, setActiveForm] = useState("login");
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  function toggleActiveForm() {
-    if (activeForm === "login") {
-      setActiveForm("signup");
-    } else {
-      setActiveForm("login");
-    }
-  }
+  const activeForm =
+    searchParams.get("activeForm") === "signup" ? "signup" : "login";
 
   return (
     <div id="auth-page">
@@ -23,13 +18,17 @@ export default function Auth() {
       <section id="auth-forms">
         <div className="form-switch">
           <button
-            onClick={toggleActiveForm}
+            onClick={() => {
+              setSearchParams({ activeForm: "login" });
+            }}
             className={activeForm === "login" ? "active" : undefined}
           >
             Log in
           </button>
           <button
-            onClick={toggleActiveForm}
+            onClick={() => {
+              setSearchParams({ activeForm: "signup" });
+            }}
             className={activeForm === "signup" ? "active" : undefined}
           >
             Sign up
@@ -38,7 +37,11 @@ export default function Auth() {
         {activeForm === "login" ? (
           <Login />
         ) : (
-          <Signup switchForms={toggleActiveForm} />
+          <Signup
+            switchForms={() => {
+              setSearchParams({ activeForm: "login" });
+            }}
+          />
         )}
       </section>
     </div>
