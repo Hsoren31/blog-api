@@ -13,8 +13,8 @@ export default function LandingPage() {
             all in one place.
           </p>
           <div className="ctas">
-            <Link to="/signup">Write a post</Link>
-            <Link to="/login">Manage posts</Link>
+            <Link to="/enter?activeForm=signup">Write a post</Link>
+            <Link to="/enter?activeForm=login">Manage posts</Link>
           </div>
         </div>
         <div id="post-display">
@@ -45,7 +45,9 @@ export default function LandingPage() {
           <h2>Want to read what others are saying?</h2>
           <p>Take a breather and read what others are doing.</p>
         </div>
-        <button>Visit the Save Room</button>
+        <a className="visit" href="https://blog-ten-tan-16.vercel.app">
+          Visit the Save Room
+        </a>
       </section>
     </>
   );

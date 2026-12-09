@@ -102,3 +102,19 @@ section#hero {
   justify-content: space-around;
   align-items: center;
 }
+
+a.visit {
+  background-color: var(--secondary-100);
+  color: var(--background-50);
+  font-weight: bold;
+  padding: 0.7em 1em;
+  border-radius: 2em;
+
+  &::after {
+    content: none;
+  }
+
+  &:hover {
+    background-color: var(--secondary-200);
+  }
+}
