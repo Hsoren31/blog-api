@@ -15,6 +15,8 @@ export default function CreatePost() {
     description: "",
     published: false,
   });
+  const [saving, setSaving] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   function onCancel(e) {
     e.preventDefault();
@@ -37,12 +39,24 @@ export default function CreatePost() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    setUploadError("");
+    setSaving(true);
+
+    await editorRef.current.uploadImages();
     const content = editorRef.current.getContent();
-    if (postData.title.trim() === "") {
-      await createPost({ ...postData, title: "Untitled", body: content, tags });
-      navigate("/");
+
+    if (content.includes('src="blob:') || content.includes('src="data:')) {
+      setUploadError("An image didn't upload. Remove it and try again.");
+      setSaving(false);
+      return;
     }
-    await createPost({ ...postData, body: content, tags });
+
+    await createPost({
+      ...postData,
+      title: postData.title.trim() || "Untitled",
+      body: content,
+      tags,
+    });
     navigate("/");
   };
 
@@ -84,7 +98,7 @@ export default function CreatePost() {
               : `${postData.description.length} out of 150 characters`}
           </span>
         </div>
-        <TextEditor editorRef={editorRef} initialValue="Start typing here..." />
+        <TextEditor editorRef={editorRef} />
         <TagField
           tags={tags}
           handleAddTag={handleAddTag}
@@ -100,6 +114,7 @@ export default function CreatePost() {
           />
           <label htmlFor="checkbox">Publish</label>
         </div>
+        {uploadError && <p role="alert">{uploadError}</p>}
         <div className="buttons">
           <button className="cancel" onClick={onCancel}>
             Cancel
@@ -112,7 +127,7 @@ export default function CreatePost() {
               postData.body.trim() === ""
             }
           >
-            Submit
+            {saving ? "Saving..." : "Submit"}
           </button>
         </div>
       </form>
