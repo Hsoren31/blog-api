@@ -1,5 +1,6 @@
 import * as db from "../db/postQueries.js";
 import { sanitizeRichText } from "../utils/sanitize.js";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 
 //CRUD Post
 async function readPost(req, res) {
@@ -200,6 +201,16 @@ async function deleteComment(req, res) {
   }
 }
 
+async function uploadImage(req, res, next) {
+  try {
+    if (!req.file) return res.status(400).json({ error: "No image uploaded" });
+    const result = await uploadToCloudinary(req.file.buffer);
+    res.json({ location: result.secure_url });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export {
   createPost,
   readPost,
@@ -212,4 +223,5 @@ export {
   createComment,
   updateComment,
   deleteComment,
+  uploadImage,
 };

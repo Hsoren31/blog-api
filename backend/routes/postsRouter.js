@@ -1,6 +1,7 @@
 import { Router } from "express";
 import * as postController from "../controller/postController.js";
 import verifyToken from "../middleware/auth/verifyToken.js";
+import { uploadImage } from "../middleware/posts/uploadImage.js";
 const postsRouter = new Router();
 
 //post crud operations
@@ -28,6 +29,13 @@ postsRouter.delete(
   "/:postId/comments/:commentId",
   verifyToken,
   postController.deleteComment
+);
+
+postsRouter.post(
+  "/images",
+  verifyToken,
+  uploadImage,
+  postController.uploadImage
 );
 
 export default postsRouter;
